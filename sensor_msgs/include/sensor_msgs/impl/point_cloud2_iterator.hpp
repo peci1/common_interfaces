@@ -68,7 +68,10 @@ inline int sizeOfPointField(int datatype)
     (datatype == sensor_msgs::msg::PointField::FLOAT32))
   {
     return 4;
-  } else if (datatype == sensor_msgs::msg::PointField::FLOAT64) {
+  } else if ((datatype == sensor_msgs::msg::PointField::INT64) ||  // NOLINT
+    (datatype == sensor_msgs::msg::PointField::UINT64) ||
+    (datatype == sensor_msgs::msg::PointField::FLOAT64))
+  {
     return 8;
   } else {
     std::stringstream err;
