@@ -66,6 +66,7 @@ endif()
 
 if(TARGET "${cpp_typesupport_target}")
   add_library(${PROJECT_NAME}_library SHARED
+    src/point_cloud2_generic_iterator.cpp
     src/point_cloud2_helpers.cpp)
   target_include_directories(${PROJECT_NAME}_library PUBLIC
   "$<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>"
@@ -97,6 +98,8 @@ if(TARGET "${cpp_typesupport_target}")
       test/test_fill_image.cpp
       test/test_image_encodings.cpp
       test/test_pointcloud_iterator.cpp
+      test/test_pointcloud2_filter.cpp
+      test/test_pointcloud2_generic_iterator.cpp
       test/test_pointcloud2_layout.cpp
       test/test_pointcloud2_helpers.cpp)
     target_link_libraries(test_sensor_msgs ${PROJECT_NAME}_library rcpputils::rcpputils)

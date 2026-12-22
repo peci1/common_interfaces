@@ -342,6 +342,12 @@ V<T> PointCloud2IteratorBase<T, TT, U, C, V>::end() const
   return res;
 }
 
+template<typename T, typename TT, typename U, typename C, template<typename> class V>
+U * PointCloud2IteratorBase<T, TT, U, C, V>::rawData() const
+{
+  return data_char_;
+}
+
 /** Common code to set the field of the PointCloud2
   * @param cloud_msg the PointCloud2 to modify
   * @param field_name the name of the field to iterate upon

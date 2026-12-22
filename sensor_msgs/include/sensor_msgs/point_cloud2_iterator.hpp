@@ -239,6 +239,12 @@ public:
    */
   V<T> end() const;
 
+protected:
+  /** Return the raw byte pointer at the current iterator position.
+   * @return Pointer into the PointCloud2 data buffer.
+   */
+  U * rawData() const;
+
 private:
   /** Common code to set the field of the PointCloud2
    * @param cloud_msg the PointCloud2 to modify
